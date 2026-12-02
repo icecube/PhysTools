@@ -992,6 +992,12 @@ namespace phys_tools{
 				return(getBin(coordinates)*scale);
 			}
 			
+			///Direct read access to the bin at the passed internal coordinates:
+			///no content scaling and no copy of the bin contents.
+			const StoreType& binRef(const internalCoordinate coordinates[]) const{
+				return(this->getBin(coordinates));
+			}
+			
 			///Get the value stored in the bin corresponding to the passed set of N (internal) coordinates
 			template<typename... Args>
 			modificationProxy operator()(Args... args){
